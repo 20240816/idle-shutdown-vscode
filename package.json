@@ -1,8 +1,8 @@
 {
   "name": "idle-shutdown",
-  "displayName": "Idle Shutdown: Auto Power Off for AI Agents",
-  "description": "Give your AI agents instructions before bed. Arm Idle Shutdown and it powers off the computer 5 minutes after they stop working.",
-  "version": "1.0.0",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "1.1.0",
   "publisher": "20240816",
   "license": "GPL-3.0-only",
   "galleryBanner": {
@@ -18,6 +18,7 @@
     "url": "https://github.com/20240816/idle-shutdown-vscode/issues"
   },
   "icon": "media/icon.png",
+  "l10n": "./l10n",
   "engines": {
     "vscode": "^1.93.0"
   },
@@ -51,53 +52,53 @@
     "commands": [
       {
         "command": "idleShutdown.show",
-        "title": "Open Panel",
-        "category": "Idle Shutdown"
+        "title": "%command.openPanel.title%",
+        "category": "%command.category%"
       },
       {
         "command": "idleShutdown.arm",
-        "title": "Arm Shutdown",
-        "category": "Idle Shutdown"
+        "title": "%command.arm.title%",
+        "category": "%command.category%"
       },
       {
         "command": "idleShutdown.disarm",
-        "title": "Disarm Shutdown",
-        "category": "Idle Shutdown"
+        "title": "%command.disarm.title%",
+        "category": "%command.category%"
       },
       {
         "command": "idleShutdown.clearHistory",
-        "title": "Clear History",
-        "category": "Idle Shutdown"
+        "title": "%command.clearHistory.title%",
+        "category": "%command.category%"
       }
     ],
     "configuration": {
-      "title": "Idle Shutdown",
+      "title": "%config.title%",
       "properties": {
         "idleShutdown.quietSeconds": {
           "type": "number",
           "default": 300,
           "minimum": 5,
           "maximum": 3600,
-          "markdownDescription": "Seconds without agent activity before the computer powers off. Counted from the moment you arm."
+          "markdownDescription": "%config.quietSeconds.description%"
         },
         "idleShutdown.graceSeconds": {
           "type": "number",
           "default": 10,
           "minimum": 0,
           "maximum": 600,
-          "markdownDescription": "Seconds a recent transcript write or workspace file change still counts as activity. Copilot session turns are idle as soon as they end."
+          "markdownDescription": "%config.graceSeconds.description%"
         },
         "idleShutdown.maxSessionAgeHours": {
           "type": "number",
           "default": 12,
           "minimum": 1,
           "maximum": 72,
-          "markdownDescription": "Sessions untouched for longer than this are ignored when looking for agent activity."
+          "markdownDescription": "%config.maxSessionAgeHours.description%"
         },
         "idleShutdown.copilotHome": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Directory that holds `session-state/`. Empty means `$COPILOT_HOME`, then `~/.copilot`."
+          "markdownDescription": "%config.copilotHome.description%"
         },
         "idleShutdown.agentProcesses": {
           "type": "array",
@@ -114,7 +115,7 @@
             "aider",
             "cursor-agent"
           ],
-          "markdownDescription": "Names of AI agent programs to watch. A command still running inside one of these programs counts as work. Matching uses the program name, or the script path for node/bun-style launchers; project folder names are ignored."
+          "markdownDescription": "%config.agentProcesses.description%"
         },
         "idleShutdown.transcriptDirectories": {
           "type": "array",
@@ -130,12 +131,12 @@
             "%APPDATA%\\opencode",
             "%LOCALAPPDATA%\\opencode"
           ],
-          "markdownDescription": "Folders where AI tools keep their session or transcript files. A file changed recently in one of these folders counts as activity. `~` and `%VARIABLE%` are expanded; folders that do not exist on this machine are skipped. Add the log folder of any other agent you use."
+          "markdownDescription": "%config.transcriptDirectories.description%"
         },
         "idleShutdown.watchWorkspaceChanges": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Count recent edits and file changes in the open workspace as activity."
+          "markdownDescription": "%config.watchWorkspaceChanges.description%"
         },
         "idleShutdown.ignoredWorkspaceFolders": {
           "type": "array",
@@ -156,12 +157,12 @@
             ".venv",
             ".turbo"
           ],
-          "markdownDescription": "Folder names skipped when watching workspace file changes. Matching is case-insensitive on every OS."
+          "markdownDescription": "%config.ignoredWorkspaceFolders.description%"
         },
         "idleShutdown.openInNewWindow": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Open the panel in its own pop-out window instead of the editor area. Falls back to an editor tab when a window cannot be created."
+          "markdownDescription": "%config.openInNewWindow.description%"
         }
       }
     }

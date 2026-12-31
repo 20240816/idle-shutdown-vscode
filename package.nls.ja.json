@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: AI エージェント用の自動電源オフ",
+  "description": "就寝前に AI エージェントへ指示を出しておきましょう。Idle Shutdown を有効にすると、エージェントが作業を止めてから 5 分後にコンピューターの電源が切れます。UI 言語: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська。",
+  "command.openPanel.title": "パネルを開く",
+  "command.arm.title": "シャットダウンを有効にする",
+  "command.disarm.title": "シャットダウンを無効にする",
+  "command.clearHistory.title": "履歴をクリア",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "エージェントのアクティビティがなくなってからコンピューターの電源が切れるまでの秒数。有効にした瞬間からカウントします。",
+  "config.graceSeconds.description": "直近のトランスクリプトへの書き込みやワークスペースのファイル変更をアクティビティとして扱う秒数。Copilot セッションのターンは、終了した時点でアイドルになります。",
+  "config.maxSessionAgeHours.description": "この時間を超えて更新されていないセッションは、エージェントのアクティビティを探すときに無視されます。",
+  "config.copilotHome.description": "`session-state/` が入っているディレクトリ。空欄の場合は `$COPILOT_HOME`、次に `~/.copilot` を使用します。",
+  "config.agentProcesses.description": "監視対象の AI エージェント プログラムの名前。これらのプログラム内で実行中のコマンドは作業として数えられます。照合にはプログラム名を使用し、node/bun 形式のランチャーの場合はスクリプト パスを使用します。プロジェクトのフォルダー名は無視されます。",
+  "config.transcriptDirectories.description": "AI ツールがセッションやトランスクリプト ファイルを保存するフォルダー。これらのフォルダー内で最近変更されたファイルはアクティビティとして数えられます。`~` と `%VARIABLE%` は展開され、このマシンに存在しないフォルダーはスキップされます。使っている他のエージェントがあれば、そのログ フォルダーも追加してください。",
+  "config.watchWorkspaceChanges.description": "開いているワークスペースでの最近の編集やファイル変更をアクティビティとして数えます。",
+  "config.ignoredWorkspaceFolders.description": "ワークスペースのファイル変更を監視するときにスキップするフォルダー名。照合はすべての OS で大文字と小文字を区別しません。",
+  "config.openInNewWindow.description": "パネルをエディター領域ではなく専用のポップアウト ウィンドウで開きます。ウィンドウを作成できない場合はエディター タブに切り替えます。"
+}

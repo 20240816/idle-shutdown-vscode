@@ -1,4 +1,5 @@
 import { formatClock, StatusModel } from './viewModel';
+import { t } from './i18n';
 
 export const TOOLTIP_ACTIVITY_LIMIT = 6;
 
@@ -21,15 +22,15 @@ export interface TooltipWriter {
 function stableTimerLine(model: StatusModel): string {
   const quietTarget = formatClock(model.quietTarget);
   if (model.phase === 'off') {
-    return `Quiet time 0:00 of ${quietTarget}`;
+    return t('tooltip.timerOff', { target: quietTarget });
   }
   if (model.phase === 'armed') {
     if (model.busy) {
-      return `Quiet time 0:00 of ${quietTarget} · waiting for work to stop`;
+      return t('tooltip.timerBusy', { target: quietTarget });
     }
-    return `Quiet time counting up to ${quietTarget}`;
+    return t('tooltip.timerQuiet', { target: quietTarget });
   }
-  return 'Power-off command sent.';
+  return t('tooltip.timerShuttingDown');
 }
 
 export function writeStatusTooltip(model: StatusModel, out: TooltipWriter): void {
@@ -42,9 +43,11 @@ export function writeStatusTooltip(model: StatusModel, out: TooltipWriter): void
   out.text(model.note);
   out.markdown('\n\n');
 
-  out.markdown("**What's running**\n\n");
+  out.markdown('**');
+  out.text(t('tooltip.whatsRunning'));
+  out.markdown('**\n\n');
   if (model.activity.length === 0) {
-    out.text('Nothing is running right now.');
+    out.text(t('tooltip.nothingRunning'));
     out.markdown('\n');
   } else {
     for (const row of model.activity.slice(0, TOOLTIP_ACTIVITY_LIMIT)) {
@@ -52,7 +55,7 @@ export function writeStatusTooltip(model: StatusModel, out: TooltipWriter): void
       out.text(row.key);
       out.markdown(' · ');
       out.text(row.detail);
-      if (row.meta.startsWith('pid ')) {
+      if (row.pid !== undefined) {
         out.markdown(' · ');
         out.text(row.meta);
       }
@@ -61,7 +64,7 @@ export function writeStatusTooltip(model: StatusModel, out: TooltipWriter): void
     const more = model.activity.length - TOOLTIP_ACTIVITY_LIMIT;
     if (more > 0) {
       out.markdown('\n');
-      out.text(`+ ${more} more running. Open the panel to see all.`);
+      out.text(t('tooltip.moreRunning', { count: more }));
       out.markdown('\n');
     }
   }
@@ -96,13 +99,19 @@ export function writeStatusTooltip(model: StatusModel, out: TooltipWriter): void
     // the bottom of the window, so the popout stays a compact summary and
     // links to the panel for the full, foldable list.
     out.markdown('\n---\n\n[');
-    out.markdown('**History**');
+    out.markdown('**');
+    out.text(t('tooltip.history'));
+    out.markdown('**');
     out.markdown('](command:idleShutdown.show) ');
     out.text(`(${model.history.length})`);
-    out.markdown(' · [Clear history](command:idleShutdown.clearHistory)');
+    out.markdown(' · [');
+    out.text(t('history.clear'));
+    out.markdown('](command:idleShutdown.clearHistory)');
     out.markdown('\n\n');
     const latest = model.history[0];
-    out.text(`Latest: ${latest.label} · ${latest.detail} · ${latest.time}`);
+    out.text(
+      t('tooltip.latest', { label: latest.label, detail: latest.detail, time: latest.time }),
+    );
     out.markdown('\n');
   }
 }

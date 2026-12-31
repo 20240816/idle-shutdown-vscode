@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Automatické vypnutí pro AI agenty",
+  "description": "Než půjdeš spát, dej svým AI agentům pokyny. Zapni Idle Shutdown a počítač se vypne 5 minut poté, co přestanou pracovat. Jazyky rozhraní: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Otevřít panel",
+  "command.arm.title": "Zapnout automatické vypnutí",
+  "command.disarm.title": "Zrušit automatické vypnutí",
+  "command.clearHistory.title": "Vymazat historii",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Počet sekund bez aktivity agenta, než se počítač vypne. Počítá se od chvíle, kdy automatické vypnutí zapneš.",
+  "config.graceSeconds.description": "Počet sekund, během kterých se nedávný zápis do přepisu nebo změna souboru v pracovním prostoru ještě počítá jako aktivita. Kola relace Copilot jsou nečinná hned po svém skončení.",
+  "config.maxSessionAgeHours.description": "Relace, u kterých od poslední změny uplynulo více než tato doba, se při hledání aktivity agenta ignorují.",
+  "config.copilotHome.description": "Adresář obsahující `session-state/`. Prázdná hodnota znamená `$COPILOT_HOME`, potom `~/.copilot`.",
+  "config.agentProcesses.description": "Názvy programů AI agentů, které se mají sledovat. Příkaz, který v některém z těchto programů stále běží, se počítá jako práce. Párování používá název programu nebo cestu ke skriptu u spouštěčů typu node/bun; názvy složek projektu se ignorují.",
+  "config.transcriptDirectories.description": "Složky, ve kterých si AI nástroje ukládají soubory relací nebo přepisů. Nedávno změněný soubor v některé z těchto složek se počítá jako aktivita. `~` a `%VARIABLE%` se rozbalí; složky, které na tomto počítači neexistují, se přeskočí. Přidej složku s logy jakéhokoli dalšího agenta, kterého používáš.",
+  "config.watchWorkspaceChanges.description": "Počítat nedávné úpravy a změny souborů v otevřeném pracovním prostoru jako aktivitu.",
+  "config.ignoredWorkspaceFolders.description": "Názvy složek, které se při sledování změn souborů v pracovním prostoru přeskočí. Párování nerozlišuje velikost písmen na žádném operačním systému.",
+  "config.openInNewWindow.description": "Otevřít panel ve vlastním samostatném okně místo v oblasti editoru. Pokud okno nelze vytvořit, použije se karta editoru."
+}

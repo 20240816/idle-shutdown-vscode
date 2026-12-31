@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: 適用於 AI 代理的自動關機",
+  "description": "睡前先給 AI 代理交代好工作。啟用 Idle Shutdown 後，代理停止運作 5 分鐘，電腦就會自動關機。介面語言：Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська。",
+  "command.openPanel.title": "開啟面板",
+  "command.arm.title": "啟用關機",
+  "command.disarm.title": "取消關機",
+  "command.clearHistory.title": "清除歷程記錄",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "代理沒有活動多久（秒）後電腦關機。從你啟用的那一刻開始計算。",
+  "config.graceSeconds.description": "最近寫入工作階段記錄或工作區檔案變更仍算作活動的秒數。Copilot 工作階段輪次一結束即視為閒置。",
+  "config.maxSessionAgeHours.description": "尋找代理活動時，超過此時間未更新的工作階段會被忽略。",
+  "config.copilotHome.description": "存放 `session-state/` 的目錄。留空時會先使用 `$COPILOT_HOME`，再使用 `~/.copilot`。",
+  "config.agentProcesses.description": "要監看的 AI 代理程式名稱。在這些程式內仍在執行的命令算作工作。比對時使用程式名稱，node/bun 類啟動器則使用指令碼路徑；專案資料夾名稱會被忽略。",
+  "config.transcriptDirectories.description": "AI 工具儲存工作階段或記錄檔案的資料夾。這些資料夾中最近變更過的檔案算作活動。`~` 與 `%VARIABLE%` 會展開；本機不存在的資料夾會略過。如果你還使用其他代理，請加入其記錄資料夾。",
+  "config.watchWorkspaceChanges.description": "將開啟的工作區中最近的編輯與檔案變更算作活動。",
+  "config.ignoredWorkspaceFolders.description": "監看工作區檔案變更時略過的資料夾名稱。在所有作業系統上比對皆不分大小寫。",
+  "config.openInNewWindow.description": "在獨立的彈出式視窗中開啟面板，而非編輯器區域。無法建立視窗時會改用編輯器索引標籤。"
+}

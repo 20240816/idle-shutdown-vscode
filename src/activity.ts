@@ -1,6 +1,7 @@
 import { AgentSession } from './core/sessions';
 import { ProcessRow, executableName } from './core/processes';
 import { TranscriptHit } from './core/transcripts';
+import { t } from './i18n';
 
 export type ActivityTone = 'run' | 'job';
 
@@ -9,6 +10,7 @@ export interface ActivityItem {
   detail: string;
   meta: string;
   tone: ActivityTone;
+  pid?: number;
 }
 
 export interface Snapshot {
@@ -36,12 +38,12 @@ function truncate(text: string, max: number): string {
 export function formatAge(ageSeconds: number): string {
   const clamped = Math.max(0, ageSeconds);
   if (clamped < 60) {
-    return `${Math.floor(clamped)}s`;
+    return t('age.seconds', { count: Math.floor(clamped) });
   }
   if (clamped < 3600) {
-    return `${Math.floor(clamped / 60)}m`;
+    return t('age.minutes', { count: Math.floor(clamped / 60) });
   }
-  return `${Math.floor(clamped / 3600)}h`;
+  return t('age.hours', { count: Math.floor(clamped / 3600) });
 }
 
 function sessionName(session: AgentSession): string {
@@ -53,12 +55,12 @@ function sessionName(session: AgentSession): string {
 }
 
 function sessionDetail(state: 'busy' | 'unknown'): string {
-  return state === 'busy' ? 'working' : 'active';
+  return state === 'busy' ? t('activity.working') : t('activity.active');
 }
 
 function processLabel(command: string): string {
   const name = executableName(command);
-  return name ? truncate(name, 24) : 'process';
+  return name ? truncate(name, 24) : t('activity.processFallback');
 }
 
 export function buildSnapshot(input: ActivityInput): Snapshot {
@@ -81,16 +83,17 @@ export function buildSnapshot(input: ActivityInput): Snapshot {
   for (const hit of input.transcripts) {
     items.push({
       key: hit.tool,
-      detail: 'recent chat activity',
+      detail: t('activity.recentChat'),
       meta: formatAge(hit.ageSeconds),
       tone: 'run',
     });
   }
 
+  const workspaceFallback = t('activity.workspaceFallback');
   if (input.workspace && input.workspace.ageSeconds >= 0) {
     items.push({
-      key: truncate(input.workspace.name || 'Workspace', 40) || 'Workspace',
-      detail: 'recent file changes',
+      key: truncate(input.workspace.name || workspaceFallback, 40) || workspaceFallback,
+      detail: t('activity.recentFileChanges'),
       meta: formatAge(input.workspace.ageSeconds),
       tone: 'run',
     });
@@ -99,9 +102,10 @@ export function buildSnapshot(input: ActivityInput): Snapshot {
   for (const process of input.processes.slice(0, MAX_PROCESS_ROWS)) {
     items.push({
       key: processLabel(process.command),
-      detail: 'running command',
-      meta: `pid ${process.pid}`,
+      detail: t('activity.runningCommand'),
+      meta: t('activity.pid', { pid: process.pid }),
       tone: 'job',
+      pid: process.pid,
     });
   }
 

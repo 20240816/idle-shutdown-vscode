@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Apagado automático para agentes de IA",
+  "description": "Dale instrucciones a tus agentes de IA antes de dormir. Activa Idle Shutdown y el equipo se apagará 5 minutos después de que dejen de trabajar. Idiomas de la interfaz: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Abrir panel",
+  "command.arm.title": "Activar apagado",
+  "command.disarm.title": "Desactivar apagado",
+  "command.clearHistory.title": "Borrar historial",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Segundos sin actividad de agentes antes de que se apague el equipo. Se cuentan desde el momento en que activas el apagado.",
+  "config.graceSeconds.description": "Segundos durante los que una escritura reciente en la transcripción o un cambio en un archivo del espacio de trabajo sigue contando como actividad. Los turnos de la sesión de Copilot pasan a inactivos en cuanto terminan.",
+  "config.maxSessionAgeHours.description": "Las sesiones sin actividad durante más de este tiempo se ignoran al buscar actividad de agentes.",
+  "config.copilotHome.description": "Directorio que contiene `session-state/`. Si queda vacío, se usa `$COPILOT_HOME` y luego `~/.copilot`.",
+  "config.agentProcesses.description": "Nombres de los programas de agentes de IA que se vigilan. Un comando que siga ejecutándose dentro de uno de estos programas cuenta como trabajo. La coincidencia usa el nombre del programa o la ruta del script para lanzadores tipo node/bun; los nombres de las carpetas de proyecto se ignoran.",
+  "config.transcriptDirectories.description": "Carpetas donde las herramientas de IA guardan sus archivos de sesión o transcripción. Un archivo modificado recientemente en una de estas carpetas cuenta como actividad. Se expanden `~` y `%VARIABLE%`; las carpetas que no existen en esta máquina se omiten. Agrega la carpeta de registros de cualquier otro agente que uses.",
+  "config.watchWorkspaceChanges.description": "Contar las ediciones y los cambios recientes de archivos en el espacio de trabajo abierto como actividad.",
+  "config.ignoredWorkspaceFolders.description": "Nombres de carpetas que se omiten al vigilar los cambios de archivos del espacio de trabajo. La coincidencia no distingue mayúsculas de minúsculas en ningún sistema operativo.",
+  "config.openInNewWindow.description": "Abrir el panel en su propia ventana independiente en lugar del área del editor. Si no se puede crear una ventana, se abre como pestaña del editor."
+}

@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: 面向 AI 代理的自动关机",
+  "description": "睡前给 AI 代理布置好任务。启用 Idle Shutdown 后，代理停止工作 5 分钟后电脑会自动关机。界面语言：Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська。",
+  "command.openPanel.title": "打开面板",
+  "command.arm.title": "启用关机",
+  "command.disarm.title": "取消关机",
+  "command.clearHistory.title": "清除历史记录",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "代理无活动多长时间（秒）后电脑关机。从你启用时开始计时。",
+  "config.graceSeconds.description": "最近写入会话记录或工作区文件更改仍算作活动的秒数。Copilot 会话轮次一结束即视为空闲。",
+  "config.maxSessionAgeHours.description": "查找代理活动时，超过此时间未更新的会话将被忽略。",
+  "config.copilotHome.description": "存放 `session-state/` 的目录。留空则先使用 `$COPILOT_HOME`，再使用 `~/.copilot`。",
+  "config.agentProcesses.description": "要监视的 AI 代理程序名称。在这些程序内仍在运行的命令算作工作。匹配使用程序名称，node/bun 类启动器则使用脚本路径；项目文件夹名称会被忽略。",
+  "config.transcriptDirectories.description": "AI 工具保存会话或记录文件的文件夹。这些文件夹中最近更改过的文件算作活动。`~` 和 `%VARIABLE%` 会被展开；本机不存在的文件夹会被跳过。如果你还使用其他代理，请添加其日志文件夹。",
+  "config.watchWorkspaceChanges.description": "将打开的工作区中最近的编辑和文件更改算作活动。",
+  "config.ignoredWorkspaceFolders.description": "监视工作区文件更改时要跳过的文件夹名称。在所有操作系统上均不区分大小写。",
+  "config.openInNewWindow.description": "在独立弹出窗口中打开面板，而不是编辑器区域。无法创建窗口时回退到编辑器标签页。"
+}

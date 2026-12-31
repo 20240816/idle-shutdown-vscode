@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Automatyczne wyłączanie dla agentów AI",
+  "description": "Daj swoim agentom AI instrukcje przed snem. Włącz Idle Shutdown, a komputer wyłączy się 5 minut po tym, jak przestaną pracować. Języki interfejsu: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Otwórz panel",
+  "command.arm.title": "Włącz automatyczne wyłączanie",
+  "command.disarm.title": "Wyłącz automatyczne wyłączanie",
+  "command.clearHistory.title": "Wyczyść historię",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Liczba sekund bez aktywności agenta, zanim komputer się wyłączy. Liczona od chwili, gdy włączysz automatyczne wyłączanie.",
+  "config.graceSeconds.description": "Liczba sekund, przez które ostatni zapis transkrypcji lub zmiana pliku w obszarze roboczym nadal liczy się jako aktywność. Tury sesji Copilot są nieaktywne od razu po zakończeniu.",
+  "config.maxSessionAgeHours.description": "Sesje, w których od ostatniej zmiany minęło więcej niż ten czas, są pomijane podczas szukania aktywności agenta.",
+  "config.copilotHome.description": "Katalog zawierający `session-state/`. Pusta wartość oznacza `$COPILOT_HOME`, a potem `~/.copilot`.",
+  "config.agentProcesses.description": "Nazwy programów agentów AI do obserwowania. Polecenie nadal działające w jednym z tych programów liczy się jako praca. Dopasowanie używa nazwy programu lub ścieżki skryptu dla launcherów typu node/bun; nazwy folderów projektu są ignorowane.",
+  "config.transcriptDirectories.description": "Foldery, w których narzędzia AI przechowują pliki sesji lub transkrypcji. Plik zmieniony niedawno w jednym z tych folderów liczy się jako aktywność. `~` i `%VARIABLE%` są rozwijane; foldery, których nie ma na tym komputerze, są pomijane. Dodaj folder logów każdego innego agenta, którego używasz.",
+  "config.watchWorkspaceChanges.description": "Licz ostatnie edycje i zmiany plików w otwartym obszarze roboczym jako aktywność.",
+  "config.ignoredWorkspaceFolders.description": "Nazwy folderów pomijane podczas obserwowania zmian plików w obszarze roboczym. Dopasowanie nie rozróżnia wielkości liter w żadnym systemie operacyjnym.",
+  "config.openInNewWindow.description": "Otwórz panel we własnym osobnym oknie zamiast w obszarze edytora. Jeśli nie można utworzyć okna, zostanie użyta karta edytora."
+}

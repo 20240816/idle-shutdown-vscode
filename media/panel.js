@@ -98,25 +98,19 @@
     root.dataset.phase = phase;
     root.dataset.busy = model.busy ? 'true' : 'false';
 
-    var statusText = model.status || 'Off';
-    if (phase === 'armed') {
-      statusText += model.busy ? ' · work in progress' : ' · all quiet';
-    }
+    var panel = model.panel || {};
+    var statusText = panel.status || model.status || '';
 
     var timerValue = clock(0);
-    var timerLabel = 'quiet time';
-    var timerTarget = '';
+    var timerLabel = panel.timerLabel || '';
+    var timerTarget = panel.timerTarget || '';
     var fill = 0;
 
     if (phase === 'armed') {
       timerValue = clock(model.quietSeconds);
-      timerTarget = 'of ' + clock(model.quietTarget);
       fill = model.quietTarget > 0 ? Math.min(1, model.quietSeconds / model.quietTarget) : 1;
     } else if (phase === 'shutting-down') {
-      timerLabel = '';
       fill = 1;
-    } else {
-      timerTarget = 'of ' + clock(model.quietTarget);
     }
 
     els.statusText.textContent = statusText;
@@ -157,15 +151,13 @@
       els.action.className = 'btn ' + (action.icon === 'debug-stop' ? 'secondary' : 'primary');
       els.action.dataset.action = action.command === 'idleShutdown.arm' ? 'arm' : 'disarm';
     } else {
-      els.action.textContent = 'Shutting down';
+      els.action.textContent = panel.shuttingDown || '';
       els.action.disabled = true;
       els.action.className = 'btn secondary';
       els.action.dataset.action = '';
     }
 
-    els.footnote.textContent = model.platformLabel
-      ? 'Powers off ' + model.platformLabel + '. Needs ' + clock(model.quietTarget) + ' of quiet.'
-      : 'Powers off after ' + clock(model.quietTarget) + ' of quiet.';
+    els.footnote.textContent = panel.footnote || '';
 
     var history = Array.isArray(model.history) ? model.history : [];
     els.historyList.textContent = '';

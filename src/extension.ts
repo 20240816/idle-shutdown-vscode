@@ -9,6 +9,7 @@ import { ancestorPids, listProcesses, ProcessRow, watchedDescendants } from './c
 import { DEFAULT_IGNORED_WORKSPACE_FOLDERS, isIgnoredWorkspacePath } from './core/workspaces';
 import { runPoweroff } from './core/power';
 import { HistoryOutcome, HistoryStore } from './history';
+import { setLocalization, t } from './i18n';
 import { PanelView } from './panel';
 import { writeStatusTooltip } from './tooltip';
 import { buildStatusModel, formatClock, StatusModel } from './viewModel';
@@ -84,15 +85,19 @@ function updateStatusBar(
   item.command = 'idleShutdown.show';
 
   if (state.phase === 'off') {
-    item.text = '$(power) Auto-off';
+    item.text = `$(power) ${t('status.autoOff')}`;
   } else if (state.phase === 'armed') {
     if (state.items.length > 0) {
-      item.text = `$(sync~spin) ${state.items.length} running`;
+      item.text = `$(sync~spin) ${t('status.running', { count: state.items.length })}`;
+    } else if (model.warning) {
+      item.text = `$(warning) ${formatClock(Math.floor(state.quietSeconds))}`;
+      item.backgroundColor = new vscode.ThemeColor('statusBarItem.errorBackground');
+      item.color = new vscode.ThemeColor('statusBarItem.errorForeground');
     } else {
       item.text = `$(clock) ${formatClock(Math.floor(state.quietSeconds))}`;
     }
   } else {
-    item.text = '$(power) Shutting down';
+    item.text = `$(power) ${t('status.shuttingDown')}`;
     item.backgroundColor = new vscode.ThemeColor('statusBarItem.errorBackground');
     item.color = new vscode.ThemeColor('statusBarItem.errorForeground');
   }
@@ -102,6 +107,7 @@ function updateStatusBar(
 }
 
 export function activate(context: vscode.ExtensionContext): void {
+  setLocalization((key) => vscode.l10n.t(key), vscode.env.language);
   let settings = readSettings();
   let snapshotCache: { at: number; value: Snapshot } | undefined;
   const cacheMs = process.platform === 'win32' ? 3000 : 500;
@@ -204,7 +210,7 @@ export function activate(context: vscode.ExtensionContext): void {
     if (settings.watchWorkspaceChanges && workspaceChangedAt > 0) {
       const ageSeconds = (Date.now() - workspaceChangedAt) / 1000;
       if (ageSeconds <= settings.graceSeconds) {
-        workspace = { name: vscode.workspace.name ?? 'Workspace', ageSeconds };
+        workspace = { name: vscode.workspace.name ?? t('activity.workspaceFallback'), ageSeconds };
       }
     }
 
@@ -230,8 +236,27 @@ export function activate(context: vscode.ExtensionContext): void {
   );
   context.subscriptions.push(panel);
 
+  let finalMinuteWarned = false;
+  const showFinalMinuteWarning = (): void => {
+    void vscode.window
+      .showWarningMessage(t('warning.poweroffSoon'), { modal: true }, t('action.disarm'))
+      .then((choice) => {
+        if (choice) {
+          void vscode.commands.executeCommand('idleShutdown.disarm');
+        }
+      });
+  };
   const renderState = (state: MonitorState): void => {
-    updateStatusBar(status, state, buildStatusModel(state, history.list()));
+    const model = buildStatusModel(state, history.list());
+    updateStatusBar(status, state, model);
+    if (model.warning) {
+      if (!finalMinuteWarned) {
+        finalMinuteWarned = true;
+        showFinalMinuteWarning();
+      }
+    } else {
+      finalMinuteWarned = false;
+    }
     panel.update(state);
   };
 
@@ -269,7 +294,10 @@ export function activate(context: vscode.ExtensionContext): void {
       },
       onPoweroffFailed: (state) => {
         void vscode.window
-          .showErrorMessage(`Idle Shutdown could not power off. ${state.lastError ?? ''}`.trim(), 'Details')
+          .showErrorMessage(
+            t('error.poweroffFailed', { error: state.lastError ?? '' }).trim(),
+            t('button.details'),
+          )
           .then((choice) => {
             if (choice) {
               void vscode.commands.executeCommand('idleShutdown.show');

@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Automatikus kikapcsolás AI-ügynökökhöz",
+  "description": "Adjon utasításokat AI-ügynökeinek lefekvés előtt. Aktiválja az Idle Shutdown funkciót, és a számítógép 5 perccel azután kapcsol ki, hogy abbahagyják a munkát. Felület nyelvei: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Panel megnyitása",
+  "command.arm.title": "Kikapcsolás aktiválása",
+  "command.disarm.title": "Kikapcsolás deaktiválása",
+  "command.clearHistory.title": "Előzmények törlése",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Másodpercek ügynöktevékenység nélkül, mielőtt a számítógép kikapcsol. Az aktiválás pillanatától számolva.",
+  "config.graceSeconds.description": "Másodpercek, ameddig egy friss átirat írása vagy munkaterület-fájl módosítása még tevékenységnek számít. A Copilot-munkamenet lépései befejeződésük után azonnal inaktívnak számítanak.",
+  "config.maxSessionAgeHours.description": "Az ennél hosszabb ideje érintetlen munkameneteket a rendszer figyelmen kívül hagyja az ügynöktevékenység keresésekor.",
+  "config.copilotHome.description": "A `session-state/` mappát tartalmazó könyvtár. Ha üres, a `$COPILOT_HOME`, majd a `~/.copilot` értéket használja.",
+  "config.agentProcesses.description": "A figyelendő AI-ügynökprogramok nevei. Egy ezekben a programokban még futó parancs munkának számít. Az egyeztetés a program nevét, illetve a node/bun típusú indítóknál a szkript elérési útját használja; a projektmappák nevét figyelmen kívül hagyja.",
+  "config.transcriptDirectories.description": "Mappák, ahol az AI-eszközök a munkamenet- vagy átiratfájljaikat tárolják. Az ilyen mappákban nemrég módosított fájl tevékenységnek számít. A `~` és a `%VARIABLE%` kibontásra kerül; a gépen nem létező mappák kimaradnak. Adja hozzá bármely más használt ügynök naplómappáját.",
+  "config.watchWorkspaceChanges.description": "A megnyitott munkaterületen nemrég végzett szerkesztések és fájlmódosítások tevékenységnek számítanak.",
+  "config.ignoredWorkspaceFolders.description": "Mappanevek, amelyeket a munkaterület-fájlmódosítások figyelésekor kihagy. Az egyeztetés minden operációs rendszeren kis- és nagybetűtől független.",
+  "config.openInNewWindow.description": "A panel a szerkesztőterület helyett saját külön ablakban nyílik meg. Ha nem hozható létre ablak, a szerkesztő egy lapjában nyílik meg."
+}

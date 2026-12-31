@@ -1,9 +1,11 @@
 import { StatusModel } from '../viewModel';
+import { t } from '../i18n';
 
 export interface PanelResources {
   cspSource: string;
   scriptUri: string;
   styleUri: string;
+  locale?: string;
 }
 
 export function escapeAttribute(value: string): string {
@@ -16,8 +18,12 @@ export function escapeAttribute(value: string): string {
 
 export function renderPanelHtml(model: StatusModel, resources: PanelResources): string {
   const state = escapeAttribute(JSON.stringify(model));
+  const panel = model.panel;
+  const actionLabel =
+    model.actions.length > 0 ? model.actions[0].label : panel.shuttingDown;
+  const locale = escapeAttribute(resources.locale || 'en');
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${locale}">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${resources.cspSource}; script-src ${resources.cspSource}; img-src ${resources.cspSource} data:;">
@@ -37,52 +43,52 @@ export function renderPanelHtml(model: StatusModel, resources: PanelResources): 
       </span>
       <div class="head-text">
         <h1>Idle Shutdown</h1>
-        <p class="sub">Powers off after your AI work stops.</p>
+        <p class="sub">${escapeAttribute(t('panel.subtitle'))}</p>
       </div>
     </div>
     <div class="status">
       <span class="status-dot" aria-hidden="true"></span>
-      <span id="status-text">Off</span>
+      <span id="status-text">${escapeAttribute(panel.status)}</span>
     </div>
   </header>
 
-  <section class="card timer" aria-label="Quiet timer">
+  <section class="card timer" aria-label="${escapeAttribute(t('panel.quietTimerAria'))}">
     <div class="timer-line">
       <span id="timer" class="timer-value">0:00</span>
-      <span id="timer-label" class="timer-label">quiet time</span>
-      <span id="timer-target" class="timer-target">of 5:00</span>
+      <span id="timer-label" class="timer-label"${panel.timerLabel ? '' : ' hidden'}>${escapeAttribute(panel.timerLabel)}</span>
+      <span id="timer-target" class="timer-target"${panel.timerTarget ? '' : ' hidden'}>${escapeAttribute(panel.timerTarget)}</span>
     </div>
     <div class="track" aria-hidden="true"><div id="track-fill" class="track-fill"></div></div>
-    <p id="timer-note" class="timer-note"></p>
+    <p id="timer-note" class="timer-note">${escapeAttribute(model.note)}</p>
   </section>
 
   <footer class="card foot">
-    <button id="action" class="btn primary" type="button">Arm shutdown</button>
-    <p id="footnote" class="footnote"></p>
+    <button id="action" class="btn primary" type="button">${escapeAttribute(actionLabel)}</button>
+    <p id="footnote" class="footnote">${escapeAttribute(panel.footnote)}</p>
   </footer>
 
-  <section class="card activity" aria-label="Activity">
+  <section class="card activity" aria-label="${escapeAttribute(t('panel.activityAria'))}">
     <div class="activity-head">
-      <h2>What's running</h2>
+      <h2>${escapeAttribute(t('tooltip.whatsRunning'))}</h2>
       <span id="activity-count" class="count"></span>
     </div>
     <ul id="activity-list" class="list"></ul>
-    <p id="activity-empty" class="empty">Nothing is running right now.</p>
+    <p id="activity-empty" class="empty">${escapeAttribute(t('tooltip.nothingRunning'))}</p>
     <p id="idle-line" class="idle-line" hidden></p>
     <p id="error-line" class="error-line" hidden></p>
   </section>
 
-  <section class="card history-section" aria-label="History">
+  <section class="card history-section" aria-label="${escapeAttribute(t('panel.historyAria'))}">
     <details id="history" class="history">
       <summary class="history-summary">
         <span class="summary-chevron" aria-hidden="true"></span>
-        <span class="summary-label">History</span>
+        <span class="summary-label">${escapeAttribute(t('tooltip.history'))}</span>
         <span id="history-count" class="count summary-count"></span>
       </summary>
       <div class="history-body">
         <ol id="history-list" class="history-list"></ol>
-        <p id="history-empty" class="empty history-empty">No shutdown attempts yet.</p>
-        <button id="history-clear" class="link-btn" type="button" hidden>Clear history</button>
+        <p id="history-empty" class="empty history-empty">${escapeAttribute(t('panel.noHistory'))}</p>
+        <button id="history-clear" class="link-btn" type="button" hidden>${escapeAttribute(t('history.clear'))}</button>
       </div>
     </details>
   </section>

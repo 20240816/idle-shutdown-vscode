@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown : Arrêt automatique pour les agents IA",
+  "description": "Donnez des instructions à vos agents IA avant d'aller vous coucher. Activez Idle Shutdown et l'ordinateur s'éteint 5 minutes après qu'ils ont fini de travailler. Langues de l'interface : Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Ouvrir le panneau",
+  "command.arm.title": "Activer l'arrêt",
+  "command.disarm.title": "Désactiver l'arrêt",
+  "command.clearHistory.title": "Effacer l'historique",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Nombre de secondes sans activité d'agent avant l'arrêt de l'ordinateur. Le décompte commence dès que vous l'activez.",
+  "config.graceSeconds.description": "Durée en secondes pendant laquelle une écriture récente dans la transcription ou une modification de fichier dans l'espace de travail compte encore comme activité. Les tours de la session Copilot sont inactifs dès qu'ils se terminent.",
+  "config.maxSessionAgeHours.description": "Les sessions sans activité depuis plus longtemps que cette durée sont ignorées lors de la recherche d'activité d'agent.",
+  "config.copilotHome.description": "Répertoire qui contient `session-state/`. S'il est vide, il utilise `$COPILOT_HOME`, puis `~/.copilot`.",
+  "config.agentProcesses.description": "Noms des programmes d'agents IA à surveiller. Une commande encore en cours d'exécution dans l'un de ces programmes compte comme du travail. La correspondance utilise le nom du programme ou le chemin du script pour les lanceurs de type node/bun ; les noms de dossier de projet sont ignorés.",
+  "config.transcriptDirectories.description": "Dossiers où les outils d'IA conservent leurs fichiers de session ou de transcription. Un fichier modifié récemment dans l'un de ces dossiers compte comme activité. `~` et `%VARIABLE%` sont développés ; les dossiers qui n'existent pas sur cette machine sont ignorés. Ajoutez le dossier de journaux de tout autre agent que vous utilisez.",
+  "config.watchWorkspaceChanges.description": "Compter les modifications récentes et les changements de fichiers dans l'espace de travail ouvert comme activité.",
+  "config.ignoredWorkspaceFolders.description": "Noms de dossier ignorés lors de la surveillance des modifications de fichiers de l'espace de travail. La correspondance est insensible à la casse sur tous les systèmes d'exploitation.",
+  "config.openInNewWindow.description": "Ouvrir le panneau dans sa propre fenêtre détachée au lieu de la zone d'édition. Revient à un onglet d'éditeur si une fenêtre ne peut pas être créée."
+}

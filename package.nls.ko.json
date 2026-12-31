@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: AI 에이전트용 자동 전원 끄기",
+  "description": "잠들기 전에 AI 에이전트에게 할 일을 지시하세요. Idle Shutdown을 켜 두면 에이전트가 작업을 마친 지 5분 후에 컴퓨터 전원이 꺼집니다. UI 언어: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "패널 열기",
+  "command.arm.title": "종료 대기 시작",
+  "command.disarm.title": "종료 대기 해제",
+  "command.clearHistory.title": "기록 지우기",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "에이전트 활동이 없어진 뒤 컴퓨터 전원이 꺼질 때까지의 시간(초). 종료 대기를 시작한 시점부터 셉니다.",
+  "config.graceSeconds.description": "최근의 대화 기록 작성 또는 작업 영역 파일 변경을 활동으로 인정하는 시간(초). Copilot 세션 턴은 끝나는 즉시 유휴 상태로 간주됩니다.",
+  "config.maxSessionAgeHours.description": "에이전트 활동을 찾을 때, 이 시간보다 오래 수정되지 않은 세션은 무시됩니다.",
+  "config.copilotHome.description": "`session-state/` 폴더가 있는 디렉터리. 비워 두면 `$COPILOT_HOME`, 그다음 `~/.copilot`을 사용합니다.",
+  "config.agentProcesses.description": "감시할 AI 에이전트 프로그램 이름. 이러한 프로그램 안에서 실행 중인 명령은 작업으로 간주됩니다. 일치시킬 때는 프로그램 이름을 사용하며, node/bun 방식 실행기의 경우 스크립트 경로를 사용합니다. 프로젝트 폴더 이름은 무시합니다.",
+  "config.transcriptDirectories.description": "AI 도구가 세션 또는 대화 기록 파일을 저장하는 폴더. 이 폴더 중 하나에서 최근에 변경된 파일은 활동으로 간주됩니다. `~`와 `%VARIABLE%`는 확장되며, 이 컴퓨터에 없는 폴더는 건너뜁니다. 사용하는 다른 에이전트가 있으면 해당 로그 폴더를 추가하세요.",
+  "config.watchWorkspaceChanges.description": "열려 있는 작업 영역의 최근 편집과 파일 변경을 활동으로 간주합니다.",
+  "config.ignoredWorkspaceFolders.description": "작업 영역 파일 변경을 감시할 때 건너뛸 폴더 이름. 모든 OS에서 대소문자를 구분하지 않고 일치시킵니다.",
+  "config.openInNewWindow.description": "패널을 편집기 영역 대신 별도의 팝아웃 창에서 엽니다. 창을 만들 수 없으면 편집기 탭으로 대체합니다."
+}

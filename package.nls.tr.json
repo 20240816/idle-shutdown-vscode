@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: AI Aracıları İçin Otomatik Kapatma",
+  "description": "AI aracılarınıza yatmadan önce talimat verin. Idle Shutdown'ı etkinleştirin; çalışmayı bıraktıktan 5 dakika sonra bilgisayarı kapatır. Arayüz dilleri: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Paneli Aç",
+  "command.arm.title": "Kapatmayı Etkinleştir",
+  "command.disarm.title": "Kapatmayı Devre Dışı Bırak",
+  "command.clearHistory.title": "Geçmişi Temizle",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Bilgisayar kapanmadan önce aracı etkinliği olmadan geçmesi gereken saniye sayısı. Etkinleştirdiğiniz andan itibaren sayılır.",
+  "config.graceSeconds.description": "Son transkript yazımının veya çalışma alanı dosya değişikliğinin hâlâ etkinlik sayıldığı saniye sayısı. Copilot oturum turları biter bitmez boşta sayılır.",
+  "config.maxSessionAgeHours.description": "Bu süreden uzun süredir dokunulmamış oturumlar, aracı etkinliği aranırken dikkate alınmaz.",
+  "config.copilotHome.description": "`session-state/` klasörünü içeren dizin. Boş bırakılırsa önce `$COPILOT_HOME`, sonra `~/.copilot` kullanılır.",
+  "config.agentProcesses.description": "İzlenecek AI aracı programlarının adları. Bu programlardan birinde hâlâ çalışan bir komut iş sayılır. Eşleştirme program adını, node/bun tarzı başlatıcılarda ise betik yolunu kullanır; proje klasörü adları dikkate alınmaz.",
+  "config.transcriptDirectories.description": "AI araçlarının oturum veya transkript dosyalarını tuttuğu klasörler. Bu klasörlerden birinde yakın zamanda değişen bir dosya etkinlik sayılır. `~` ve `%VARIABLE%` genişletilir; bu makinede olmayan klasörler atlanır. Kullandığınız başka bir aracının günlük klasörünü de ekleyin.",
+  "config.watchWorkspaceChanges.description": "Açık çalışma alanındaki son düzenlemeler ve dosya değişiklikleri etkinlik olarak sayılır.",
+  "config.ignoredWorkspaceFolders.description": "Çalışma alanı dosya değişiklikleri izlenirken atlanacak klasör adları. Eşleştirme her işletim sisteminde büyük/küçük harfe duyarsızdır.",
+  "config.openInNewWindow.description": "Paneli düzenleyici alanı yerine kendi açılır penceresinde açın. Pencere oluşturulamazsa düzenleyici sekmesine geri döner."
+}

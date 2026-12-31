@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Automatisches Ausschalten für AI-Agenten",
+  "description": "Geben Sie Ihren AI-Agenten Anweisungen vor dem Schlafengehen. Aktivieren Sie Idle Shutdown, und der Computer wird 5 Minuten nach Ende der Arbeit ausgeschaltet. UI-Sprachen: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Panel öffnen",
+  "command.arm.title": "Ausschalten aktivieren",
+  "command.disarm.title": "Ausschalten deaktivieren",
+  "command.clearHistory.title": "Verlauf löschen",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Sekunden ohne Agentenaktivität, bevor der Computer ausgeschaltet wird. Gezählt ab dem Moment, in dem Sie das Ausschalten aktivieren.",
+  "config.graceSeconds.description": "Sekunden, in denen ein kürzlicher Transkript-Schreibvorgang oder eine Änderung an Dateien im Arbeitsbereich noch als Aktivität zählt. Copilot-Sitzungsschritte gelten sofort nach ihrem Ende als inaktiv.",
+  "config.maxSessionAgeHours.description": "Sitzungen, die länger als dieser Zeitraum unberührt sind, werden bei der Suche nach Agentenaktivität ignoriert.",
+  "config.copilotHome.description": "Verzeichnis, in dem `session-state/` liegt. Leer bedeutet `$COPILOT_HOME`, danach `~/.copilot`.",
+  "config.agentProcesses.description": "Namen von AI-Agentenprogrammen, die überwacht werden sollen. Ein Befehl, der noch in einem dieser Programme läuft, zählt als Arbeit. Verglichen werden der Programmname bzw. bei node/bun-ähnlichen Startern der Skriptpfad; Projektordnernamen werden ignoriert.",
+  "config.transcriptDirectories.description": "Ordner, in denen AI-Tools ihre Sitzungs- oder Transkriptdateien ablegen. Eine kürzlich in einem dieser Ordner geänderte Datei zählt als Aktivität. `~` und `%VARIABLE%` werden erweitert; Ordner, die auf diesem Computer nicht vorhanden sind, werden übersprungen. Fügen Sie den Protokollordner jedes weiteren Agenten hinzu, den Sie verwenden.",
+  "config.watchWorkspaceChanges.description": "Kürzliche Bearbeitungen und Dateiänderungen im geöffneten Arbeitsbereich als Aktivität zählen.",
+  "config.ignoredWorkspaceFolders.description": "Ordnernamen, die beim Beobachten von Dateiänderungen im Arbeitsbereich übersprungen werden. Die Übereinstimmung ist unter jedem Betriebssystem unabhängig von Groß-/Kleinschreibung.",
+  "config.openInNewWindow.description": "Das Panel in einem eigenen Fenster statt im Editorbereich öffnen. Fällt auf einen Editor-Tab zurück, wenn kein Fenster erstellt werden kann."
+}

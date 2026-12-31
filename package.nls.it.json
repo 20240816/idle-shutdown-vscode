@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Spegnimento automatico per agenti IA",
+  "description": "Dai istruzioni ai tuoi agenti IA prima di andare a letto. Attiva Idle Shutdown e il computer si spegne 5 minuti dopo che smettono di lavorare. Lingue dell'interfaccia: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Apri pannello",
+  "command.arm.title": "Attiva spegnimento",
+  "command.disarm.title": "Disattiva spegnimento",
+  "command.clearHistory.title": "Cancella cronologia",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Secondi senza attività degli agenti prima dello spegnimento del computer. Il conteggio inizia nel momento in cui lo attivi.",
+  "config.graceSeconds.description": "Secondi durante i quali una scrittura recente nella trascrizione o una modifica a un file dell'area di lavoro conta ancora come attività. I turni della sessione Copilot sono inattivi non appena terminano.",
+  "config.maxSessionAgeHours.description": "Le sessioni senza attività da più di questo tempo vengono ignorate durante la ricerca di attività degli agenti.",
+  "config.copilotHome.description": "Directory che contiene `session-state/`. Se vuota, usa `$COPILOT_HOME`, poi `~/.copilot`.",
+  "config.agentProcesses.description": "Nomi dei programmi di agenti IA da controllare. Un comando ancora in esecuzione all'interno di uno di questi programmi conta come lavoro. La corrispondenza usa il nome del programma o, per i programmi di avvio di tipo node/bun, il percorso dello script; i nomi delle cartelle di progetto vengono ignorati.",
+  "config.transcriptDirectories.description": "Cartelle in cui gli strumenti IA conservano i file di sessione o di trascrizione. Un file modificato di recente in una di queste cartelle conta come attività. `~` e `%VARIABLE%` vengono espansi; le cartelle che non esistono su questa macchina vengono ignorate. Aggiungi la cartella dei log di qualsiasi altro agente che usi.",
+  "config.watchWorkspaceChanges.description": "Considera attività le modifiche recenti e i cambiamenti ai file nell'area di lavoro aperta.",
+  "config.ignoredWorkspaceFolders.description": "Nomi di cartella ignorati durante il controllo delle modifiche ai file dell'area di lavoro. Il confronto non distingue maiuscole e minuscole su tutti i sistemi operativi.",
+  "config.openInNewWindow.description": "Apri il pannello in una finestra separata invece che nell'area dell'editor. Se non è possibile creare una finestra, ripiega su una scheda dell'editor."
+}

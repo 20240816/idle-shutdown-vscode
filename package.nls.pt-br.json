@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Desligamento automático para agentes de IA",
+  "description": "Deixe instruções para seus agentes de IA antes de dormir. Ative o Idle Shutdown e o computador desliga 5 minutos depois que eles param de trabalhar. Idiomas da interface: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Abrir painel",
+  "command.arm.title": "Ativar desligamento",
+  "command.disarm.title": "Desativar desligamento",
+  "command.clearHistory.title": "Limpar histórico",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Segundos sem atividade dos agentes antes de o computador desligar. A contagem começa no momento em que você ativa o desligamento.",
+  "config.graceSeconds.description": "Segundos em que uma escrita recente na transcrição ou uma alteração em um arquivo do espaço de trabalho ainda conta como atividade. Os turnos da sessão do Copilot ficam inativos assim que terminam.",
+  "config.maxSessionAgeHours.description": "Sessões sem atividade por mais tempo que isso são ignoradas ao procurar atividade dos agentes.",
+  "config.copilotHome.description": "Diretório que contém `session-state/`. Se estiver vazio, usa `$COPILOT_HOME` e depois `~/.copilot`.",
+  "config.agentProcesses.description": "Nomes dos programas de agentes de IA a monitorar. Um comando ainda em execução dentro de um desses programas conta como trabalho. A correspondência usa o nome do programa ou o caminho do script para iniciadores no estilo node/bun; nomes de pastas de projeto são ignorados.",
+  "config.transcriptDirectories.description": "Pastas onde ferramentas de IA guardam seus arquivos de sessão ou transcrição. Um arquivo alterado recentemente em uma dessas pastas conta como atividade. `~` e `%VARIABLE%` são expandidos; pastas que não existem nesta máquina são ignoradas. Adicione a pasta de logs de qualquer outro agente que você usar.",
+  "config.watchWorkspaceChanges.description": "Contar edições e alterações recentes de arquivos no espaço de trabalho aberto como atividade.",
+  "config.ignoredWorkspaceFolders.description": "Nomes de pastas ignorados ao monitorar alterações de arquivos do espaço de trabalho. A correspondência não diferencia maiúsculas de minúsculas em nenhum sistema operacional.",
+  "config.openInNewWindow.description": "Abrir o painel em uma janela própria em vez da área do editor. Se não for possível criar uma janela, ele é aberto em uma aba do editor."
+}

@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { t } from '../i18n';
 
 export interface TranscriptHit {
   tool: string;
@@ -84,7 +85,7 @@ export function transcriptToolName(directory: string): string {
   }
   const trimmed = directory.replace(/[\\/]+$/, '');
   const base = trimmed.replace(/\\/g, '/').split('/').pop();
-  return base || trimmed || 'Chat logs';
+  return base || trimmed || t('activity.chatLogs');
 }
 
 function newestFile(

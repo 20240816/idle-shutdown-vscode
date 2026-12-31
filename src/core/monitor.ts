@@ -1,4 +1,5 @@
 import { ActivityItem, Snapshot } from '../activity';
+import { t } from '../i18n';
 import { PoweroffResult } from './power';
 
 export type Phase = 'off' | 'armed' | 'shutting-down';
@@ -151,7 +152,7 @@ export class IdleMonitor {
     }
     this.phase = 'off';
     this.quietStartMs = null;
-    this.lastError = result.detail ?? 'The power-off command failed.';
+    this.lastError = result.detail ?? t('error.poweroffCommandFailed');
     const state = this.getState();
     this.listener.onPoweroffFailed?.(state);
     this.emit();

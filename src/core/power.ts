@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { t } from '../i18n';
 
 export interface PowerCommand {
   file: string;
@@ -79,8 +80,13 @@ export async function runPoweroff(
     if (result.exitCode === 0) {
       return { ok: true };
     }
-    const reason = result.stderr.trim() || result.error || `exit code ${result.exitCode ?? 'unknown'}`;
-    detail = `${candidate.display} failed (${reason}). Run it manually to power off.`;
+    const reason =
+      result.stderr.trim() ||
+      result.error ||
+      (result.exitCode === null
+        ? t('power.exitCodeUnknown')
+        : t('power.exitCode', { code: result.exitCode }));
+    detail = t('power.failed', { command: candidate.display, reason });
   }
   return { ok: false, detail };
 }

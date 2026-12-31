@@ -1,0 +1,19 @@
+{
+  "displayName": "Idle Shutdown: Auto Power Off for AI Agents",
+  "description": "Give your AI agents instructions before bed. Arm Idle Shutdown and it powers off the computer 5 minutes after they stop working. UI languages: Български, 简体中文, 繁體中文, Čeština, Deutsch, Español, Français, Magyar, Italiano, 日本語, 한국어, Polski, Português (Brasil), Türkçe, Українська.",
+  "command.openPanel.title": "Open Panel",
+  "command.arm.title": "Arm Shutdown",
+  "command.disarm.title": "Disarm Shutdown",
+  "command.clearHistory.title": "Clear History",
+  "command.category": "Idle Shutdown",
+  "config.title": "Idle Shutdown",
+  "config.quietSeconds.description": "Seconds without agent activity before the computer powers off. Counted from the moment you arm.",
+  "config.graceSeconds.description": "Seconds a recent transcript write or workspace file change still counts as activity. Copilot session turns are idle as soon as they end.",
+  "config.maxSessionAgeHours.description": "Sessions untouched for longer than this are ignored when looking for agent activity.",
+  "config.copilotHome.description": "Directory that holds `session-state/`. Empty means `$COPILOT_HOME`, then `~/.copilot`.",
+  "config.agentProcesses.description": "Names of AI agent programs to watch. A command still running inside one of these programs counts as work. Matching uses the program name, or the script path for node/bun-style launchers; project folder names are ignored.",
+  "config.transcriptDirectories.description": "Folders where AI tools keep their session or transcript files. A file changed recently in one of these folders counts as activity. `~` and `%VARIABLE%` are expanded; folders that do not exist on this machine are skipped. Add the log folder of any other agent you use.",
+  "config.watchWorkspaceChanges.description": "Count recent edits and file changes in the open workspace as activity.",
+  "config.ignoredWorkspaceFolders.description": "Folder names skipped when watching workspace file changes. Matching is case-insensitive on every OS.",
+  "config.openInNewWindow.description": "Open the panel in its own pop-out window instead of the editor area. Falls back to an editor tab when a window cannot be created."
+}
